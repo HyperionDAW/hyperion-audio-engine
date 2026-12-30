@@ -190,4 +190,6 @@ Copy the whole `My Gain.vst3` folder, start your host and scan for new plug-ins.
 The API is young and may still change. To keep a project building, pin the SDK with
 `rev = "…"` in `Cargo.toml` and update it when you want to.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../../assets/steinberg/VST_Compatible_Logo_Steinberg_with_TM_negative.svg"><img src="../../../assets/steinberg/VST_Compatible_Logo_Steinberg_with_TM.svg" alt="VST Compatible logo" width="80"></picture>
+
 VST is a registered trademark of Steinberg Media Technologies GmbH.

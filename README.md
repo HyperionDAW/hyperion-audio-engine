@@ -15,7 +15,7 @@ Lock-free audio graph · WASAPI, CoreAudio and ALSA · MIDI 1.0 and 2.0 · audio
 <a href="LICENSE.md"><img src="https://img.shields.io/badge/licence-source--available-8b5cf6" alt="Licence: Hyperion Engine Licence 1.0, source-available"></a>
 <a href="rust-toolchain.toml"><img src="https://img.shields.io/badge/Rust-1.97%2B-e8743b" alt="Rust 1.97 or newer"></a>
 <a href="#platform-support"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-22b8cf" alt="Platforms: Windows, macOS and Linux"></a>
-<a href="#licence-and-pricing"><img src="https://img.shields.io/badge/free-up%20to%20%2410k%20revenue-34d399" alt="Free up to 10,000 US dollars of annual revenue"></a>
+<a href="#licence-and-pricing"><img src="https://img.shields.io/badge/free-up%20to%20%2410k%20annual%20revenue-34d399" alt="Free up to 10,000 US dollars of annual revenue"></a>
 </p>
 
 <p align="center">

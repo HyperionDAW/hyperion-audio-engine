@@ -100,4 +100,6 @@ The SDK is source-available under the Hyperion Engine Licence 1.0: see [LICENSE.
 made by others. The guide has a short part on
 [shipping your plug-in](docs/first-plugin.md#6-shipping-your-plug-in).
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/steinberg/VST_Compatible_Logo_Steinberg_with_TM_negative.svg"><img src="../../assets/steinberg/VST_Compatible_Logo_Steinberg_with_TM.svg" alt="VST Compatible logo" width="80"></picture>
+
 VST is a registered trademark of Steinberg Media Technologies GmbH.
