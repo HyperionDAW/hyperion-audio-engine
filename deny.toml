@@ -1,0 +1,53 @@
+# cargo-deny policy: the engine is used in closed-source products too.
+# Run: cargo deny check   (every new dependency must pass)
+
+[graph]
+all-features = true
+# No `targets`: the full graph (Windows, Linux, macOS). With `--offline`, run `cargo fetch --locked`
+# first.
+
+[licenses]
+version = 2
+# Permissive licenses only. Anything not listed (GPL, LGPL, AGPL, SSPL, non-commercial, unknown)
+# is rejected. MPL-2.0 is allowed for unmodified use only (file-level copyleft).
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "BSL-1.0",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+# The crates of this workspace have their own licence (LICENSE.md).
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace path dependencies (`hyperion-x.workspace = true`) have no version; every crate is
+# `publish = false`, so they are not wildcards in the crates.io sense.
+allow-wildcard-paths = true
+deny = [
+    # GPLv3 VST3 bindings - use the MIT-licensed `vst3` bindings instead.
+    { name = "vst3-sys" },
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

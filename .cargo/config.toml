@@ -1,0 +1,7 @@
+# Windows 11 24H2+ requires x86-64-v2 (SSE4.2/POPCNT); hot DSP paths add AVX2/AVX-512 at runtime.
+# Remove these flags to build for older x86-64 CPUs.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-cpu=x86-64-v2"]
+
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v2"]

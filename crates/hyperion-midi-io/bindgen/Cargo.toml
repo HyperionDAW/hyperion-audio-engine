@@ -1,0 +1,15 @@
+# Generator of the Windows MIDI Services projection (`src/wms/bindings.rs`). A stand-alone
+# workspace so the engine never builds `windows-bindgen`; run it only when the SDK winmd changes:
+#   cargo run --manifest-path Cargo.toml -- <path to Windows.Devices.Midi2.winmd>
+[package]
+name = "hyperion-midi-io-bindgen"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+# MIT OR Apache-2.0. Generates code for windows-core 0.62 (the engine's `windows` 0.62).
+windows-bindgen = "=0.65.0"

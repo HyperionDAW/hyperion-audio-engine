@@ -1,0 +1,53 @@
+# Hyperion Engine
+
+> Hyperion Engine is a source-available real-time audio engine in Rust by Feo Matif, developed for HyperION DAW. It provides a lock-free processing graph with plug-in delay compensation, audio device I/O (WASAPI, CoreAudio, ALSA), MIDI 1.0 and MIDI 2.0, audio file decoding and encoding, SIMD DSP, plug-in hosting (VST® 3, CLAP, LV2, Audio Units, ARA 2), and an SDK to write VST3 plug-ins in Rust, as 13 Rust crates. It is licensed under the Hyperion Engine Licence 1.0: free up to US$10,000 annual revenue (with a credit line), paid tiers above that. It is not OSI open source.
+
+Key facts:
+
+- Name: Hyperion Engine. Credit line: "Hyperion Engine by Feo Matif". Licensor: Feo Matif.
+- Language: Rust, edition 2024, minimum Rust version 1.97.
+- Repository: https://github.com/HyperionDAW/hyperion-engine-rs
+- Website: https://hyperiondaw.com/engine (Turkish: https://hyperiondaw.com/tr/engine)
+- Licence: Hyperion Engine Licence 1.0, source-available. Free tier up to US$10,000 annual revenue; Standard (more than US$10,000 up to US$50,000) US$20/month or US$200 lifetime; Pro (more than US$50,000) US$40/month or US$400 lifetime; education free. Closed-source commercial products are allowed. Selling the engine itself as a competing engine, framework, library or SDK is not allowed.
+- Platforms: Windows (WASAPI, Windows MIDI Services, WinMM), macOS (CoreAudio, CoreMIDI), Linux (ALSA, ALSA sequencer). JACK, PipeWire, Android/AAudio and iOS are not implemented.
+- Plug-in hosting: VST3 and CLAP on Windows, macOS and Linux; Audio Units on macOS; LV2 on Linux (feature `lv2-lilv`); ARA 2 on Windows and macOS.
+- Plug-in SDK: the crate `hyperion-plugin-sdk` (version 0.1) turns one Rust type into a VST3 effect or instrument and writes the bundle for Windows, macOS and Linux. It exports VST3 only, with 32-bit audio; plug-in windows are tested on Windows and experimental on macOS and Linux.
+- There is no C or C++ API; the engine and the SDK are used as Rust crates from the Git repository (not on crates.io yet).
+
+## Docs
+
+- [README](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/README.md): overview, crate list, quick start, platform support, licence summary, FAQ
+- [Licence](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/LICENSE.md): Hyperion Engine Licence 1.0, the binding licence text
+- [Your first plug-in](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/crates/hyperion-plugin-sdk/docs/first-plugin.md): from an empty folder to a VST3 plug-in in a host, in six steps
+- [Contributing](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/CONTRIBUTING.md): code style, checks, real-time rules, contribution licence
+- [Third-party notices](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/NOTICE): licences of bundled and linked third-party code
+
+## Crates
+
+- [hyperion-core](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-core): planar audio buffers and views, buses, sample-accurate events, parameters, time, transport, the Processor trait
+- [hyperion-rt](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-rt): wait-free queues, triple buffer, deferred deallocation, allocation guard, denormal control, real-time threads, host clock
+- [hyperion-dsp](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-dsp): SIMD filters, FFT, convolution, oversampling, resampling, reverb, loudness metering with true peak, time-stretching, analysis
+- [hyperion-graph](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-graph): graph compilation, plug-in delay compensation, buffer reuse, parallel scheduling, lock-free plan swap
+- [hyperion-engine](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-engine): transport, tempo map, mixer, automation, clip and pattern playback, recording, clip launching, looper, offline render
+- [hyperion-audio-io](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-audio-io): WASAPI, CoreAudio, ALSA, null and fake audio devices
+- [hyperion-audio-file](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-audio-file): WAV, AIFF, FLAC, MP3, Ogg Vorbis, Opus decoding, AAC/M4A through the codecs of Windows and macOS (a built-in decoder is optional and off by default); WAV, AIFF, FLAC, Vorbis, Opus, MP3 encoding; streaming, sample-rate conversion, dither, loudness, peak cache
+- [hyperion-midi](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-midi): MIDI 1.0 parsing, MIDI 2.0 UMP, MPE, Standard MIDI Files, MIDI effects, clock/MTC/SPP/MMC, MIDI Learn, Mackie Control/HUI
+- [hyperion-midi-io](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-midi-io): Windows MIDI Services, WinMM, CoreMIDI, ALSA sequencer, virtual ports
+- [hyperion-plugin-host](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-plugin-host): VST3, CLAP, LV2, Audio Units and ARA 2 hosting, out-of-process scanning, crash shield, presets
+- [hyperion-plugin-scanner](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-plugin-scanner): out-of-process plug-in scanner binary
+- [hyperion-compat](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-compat): readers and writers for project and preset data from earlier Hyperion versions
+- [hyperion-plugin-sdk](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-plugin-sdk): write audio effects and instruments in Rust and export them as VST3
+
+## Examples
+
+- [null_play](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/crates/hyperion-audio-io/examples/null_play.rs): play a sine into the null device and print timing statistics
+- [wasapi_play](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/crates/hyperion-audio-io/examples/wasapi_play.rs): play through WASAPI on Windows
+- [list_ports](https://github.com/HyperionDAW/hyperion-engine-rs/blob/main/crates/hyperion-midi-io/examples/list_ports.rs): list MIDI ports
+- [SDK examples](https://github.com/HyperionDAW/hyperion-engine-rs/tree/main/crates/hyperion-plugin-sdk/examples): effects, a 16-voice synth, an effect with its own window, a bundle tool
+
+## Optional
+
+- [Hyperion Engine page](https://hyperiondaw.com/engine): product page with pricing and commercial licences
+- [HyperION DAW](https://hyperiondaw.com): the digital audio workstation this engine was developed for
+
+VST is a registered trademark of Steinberg Media Technologies GmbH.

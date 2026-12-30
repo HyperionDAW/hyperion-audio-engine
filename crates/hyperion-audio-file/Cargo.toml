@@ -1,0 +1,57 @@
+[package]
+name = "hyperion-audio-file"
+description = "Audio file decode/encode, metadata, disk streaming, sample-rate conversion, dither, peak cache."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+hyperion-core.workspace = true
+hyperion-rt.workspace = true
+hyperion-dsp.workspace = true
+hyperion-compat.workspace = true
+memmap2 = "0.9.12"
+opus = { version = "0.4.0", optional = true }
+rubato = "5.0.1"
+symphonia = { version = "0.6.1", default-features = false, features = ["alac", "flac", "mp1", "mp2", "mp3", "vorbis", "pcm", "adpcm", "isomp4", "mkv", "ogg", "aiff", "wav", "caf", "id3v2", "id3v1", "opt-simd"] }
+flacenc = { version = "0.5.1", default-features = false }
+vorbis_rs = { version = "0.5.6", optional = true }
+libloading = { version = "0.8.9", optional = true }
+# File identity for the mastering source/output checks (Unlicense OR MIT; already in the workspace
+# through walkdir).
+same-file = "1.0.6"
+
+[target.'cfg(windows)'.dependencies]
+# Disk-thread priority fallback when MMCSS does not take (and the stress test's burners).
+# The library loader looks Media Foundation up at run time.
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader", "Win32_System_Threading"] }
+windows = { version = "0.62.2", optional = true, default-features = false, features = ["Win32_Foundation", "Win32_Media_MediaFoundation", "Win32_System_Com"] }
+
+[dev-dependencies]
+hyperion-testkit.workspace = true
+
+[features]
+# The operating system's codecs, for every program and plug-in that opens audio files: each acts on
+# its own system only.
+default = ["aac-mf", "os-codecs"]
+# Ogg Opus decode/encode on libopus (built from source with cmake). Off by default: heavy C dependency.
+opus = ["dep:opus"]
+# Ogg Vorbis encoding (libvorbis via vorbis_rs, C source built with cc).
+vorbis = ["dep:vorbis_rs"]
+# MP3 through a dynamically loaded libmp3lame (LGPL: never linked statically).
+lame = ["dep:libloading"]
+# AAC on Windows through Media Foundation: decoding (AAC-LC, HE-AAC, and WMA) and M4A export
+# (Windows only).
+aac-mf = ["dep:windows"]
+# AAC and the other system codecs through macOS AudioToolbox (macOS only; no extra dependency).
+os-codecs = []
+# symphonia's own AAC-LC decoder. Off by default: AAC is covered by patents, and a licence is the duty
+# of whoever ships a product with it. Without it, `open` uses the system codecs (the two features
+# above) or FFmpeg.
+aac = ["symphonia/aac"]
+
+[lints]
+workspace = true

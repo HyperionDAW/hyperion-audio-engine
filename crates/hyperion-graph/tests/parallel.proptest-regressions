@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc f371f3375647f6095116634ced1a2dcadc98090d82375e48f5048772960a46d7 # shrinks to recipe = Recipe { nodes: [EventThru(33), EventThru(40), Sleepy, NoteToImpulse, EventThru(14), Latent(163), Sleepy, Sleepy], edges: [Edge { from: 1, to: 5, sidechain: true, gain: -0.6860406, mono: false, events: false }, Edge { from: 4, to: 6, sidechain: true, gain: 1.0597031, mono: true, events: false }, Edge { from: 0, to: 6, sidechain: false, gain: 1.0933151, mono: false, events: false }, Edge { from: 2, to: 7, sidechain: false, gain: 0.31602448, mono: false, events: false }, Edge { from: 4, to: 4, sidechain: true, gain: -1.1134769, mono: false, events: false }, Edge { from: 1, to: 5, sidechain: false, gain: 0.65672314, mono: true, events: false }, Edge { from: 1, to: 6, sidechain: false, gain: -0.54310364, mono: true, events: false }, Edge { from: 0, to: 6, sidechain: true, gain: -1.1209999, mono: false, events: false }, Edge { from: 4, to: 7, sidechain: true, gain: -1.335808, mono: false, events: false }, Edge { from: 0, to: 3, sidechain: false, gain: -0.1880571, mono: false, events: false }] }, offline_blocks = [71, 57, 54, 3]

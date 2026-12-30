@@ -1,0 +1,15 @@
+[package]
+name = "hyperion-plugin-scanner"
+description = "Out-of-process plugin scanner: a crashing or hanging plugin never takes down the DAW."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+hyperion-plugin-host.workspace = true
+
+[lints]
+workspace = true

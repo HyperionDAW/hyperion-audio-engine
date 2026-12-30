@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<KNOWNPLUGINS>
+  <PLUGIN name="Clavinet Stereo" descriptiveName="Clavinet Stereo (Waves)"
+          format="CLAP" category="Instrument|Waves" manufacturer="Waves"
+          version="16.7.33.189" file="com.waves.clavinet" uniqueId="55547257"
+          isInstrument="1" fileTime="19c2e3623b2" infoUpdateTime="19f97dd8b28"
+          numInputs="0" numOutputs="2" isShell="1" hasARAExtension="1"
+          uid="753611b7"/>
+  <PLUGIN name="Pro-C 3" format="VST3" category="Fx|Dynamics" manufacturer="FabFilter"
+          version="3.0.0.0" file="C:\Program Files\Common Files\VST3\FabFilter\FabFilter Pro-C 3.vst3"
+          uniqueId="b37b25e6" isInstrument="0" fileTime="19bb5036040" infoUpdateTime="19f97e67b88"
+          numInputs="4" numOutputs="2" isShell="0" hasARAExtension="0"
+          uid="1712f256"/>
+  <BLACKLISTED id="C:\VST3\Broken.vst3"/>
+  <SANDBOXONLY id="C:\VST3\Shaky.vst3"/>
+</KNOWNPLUGINS>

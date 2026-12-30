@@ -1,0 +1,16 @@
+name: Feature request
+description: Something you would like the engine or the plug-in SDK to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to build?
+      description: The goal helps more than a proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: An API sketch or an example, if you have one

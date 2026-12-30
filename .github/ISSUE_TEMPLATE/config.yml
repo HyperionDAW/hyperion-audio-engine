@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Licences and prices
+    url: https://hyperiondaw.com/engine#pricing
+    about: Which licence tier you need and what it costs
+  - name: Security problem or private question
+    url: https://hyperiondaw.com
+    about: Please use the contact page, not a public issue

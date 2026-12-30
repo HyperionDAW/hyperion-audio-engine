@@ -1,0 +1,149 @@
+Hyperion Engine
+Hyperion Engine by Feo Matif
+Copyright (c) 2026 Onur Muhammet Karadereli (Feo Matif).
+Licensed under the Hyperion Engine Licence 1.0 (see LICENSE.md). Source-available; not an
+OSI-approved open-source licence.
+
+Hyperion Engine uses the third-party software listed below. Each part stays under its own
+licence, and its copyright belongs to its owners. Listing a component here does not mean the
+Licensor created or owns it. The full licence texts are in THIRD-PARTY-LICENSES.txt; if You ship a
+Product, include the texts of the parts You ship.
+
+==============================================================================================
+1. Components with their own notices
+==============================================================================================
+
+Symphonia (crates symphonia and symphonia-*, version 0.6.1)
+  Used for: audio decoding (hyperion-audio-file)
+  AAC decoding is off by default (feature aac). Whoever ships an end-user product with an AAC
+  decoder or encoder may need a patent licence; the Licensor does not grant one.
+  Licence: Mozilla Public License 2.0 (MPL-2.0)
+  Used unmodified. Source code: https://github.com/pdeljanov/Symphonia
+  and https://crates.io/crates/symphonia
+  The MPL-2.0 text: https://www.mozilla.org/en-US/MPL/2.0/
+
+VST 3 SDK interfaces (through the vst3 crate; bindings generated from VST 3 SDK 3.8 headers)
+  Used for: hosting and building VST 3 plug-ins (hyperion-plugin-host, hyperion-plugin-sdk)
+  Licence: MIT (the vst3 crate itself: MIT OR Apache-2.0, by Micah Johnston)
+  Copyright (c) 2025-2026, Steinberg Media Technologies GmbH
+  Source: https://github.com/steinbergmedia/vst3sdk
+
+CLAP (through the clap-sys and clack-host crates)
+  Used for: hosting CLAP plug-ins (hyperion-plugin-host)
+  Licence: MIT
+  Copyright (c) 2021 Alexandre BIQUE
+  Source: https://github.com/free-audio/clap
+  clack: MIT OR Apache-2.0, Copyright (c) 2021 Adrien Prokopowicz, https://github.com/prokopyl/clack
+  clap-sys: MIT OR Apache-2.0, by Micah Johnston and contributors
+
+Signalsmith Stretch (through the signalsmith-stretch crate; optional feature stretch-hq)
+  Used for: high-quality time-stretch and pitch-shift (hyperion-dsp)
+  Licence: MIT
+  Copyright (c) 2022 Geraint Luff / Signalsmith Audio Ltd.
+  Signalsmith Linear (included in it): MIT, Copyright (c) 2025 Signalsmith Audio
+  signalsmith-stretch crate: MIT, Copyright 2024 Colin Marc
+  Source: https://github.com/Signalsmith-Audio/signalsmith-stretch
+
+libopus, libogg and libvorbis with aoTuV
+(through opusic-sys, ogg_next_sys and aotuv_lancer_vorbis_sys; optional features opus, vorbis)
+  Used for: Opus, Ogg and Vorbis audio files (hyperion-audio-file)
+  Licence: BSD-3-Clause
+  libopus: Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic and others
+  libogg: Copyright (c) 2002, Xiph.org Foundation
+  libvorbis: Copyright (c) 2002-2020 Xiph.org Foundation; aoTuV by Aoyumi
+  Opus is subject to the royalty-free patent licences listed at https://opus-codec.org/license/
+
+flacenc
+  Used for: FLAC encoding (hyperion-audio-file)
+  Licence: Apache-2.0, by Yotaro Kubo. Used unmodified.
+  Source: https://github.com/yotarok/flacenc-rs/
+
+Windows MIDI Services (Windows.Devices.Midi2)
+  Used for: MIDI on Windows (hyperion-midi-io). The Rust bindings were generated with
+  windows-bindgen (MIT OR Apache-2.0) from the Windows MIDI Services metadata.
+  Licence: MIT
+  Copyright (c) Microsoft Corporation.
+  Source: https://github.com/microsoft/MIDI
+  The Windows MIDI Services runtime is installed by the user; it is not part of Hyperion Engine.
+
+ARA (Audio Random Access) API
+  Used for: ARA 2 plug-in support (hyperion-plugin-host). The declarations were written from the
+  public ARA SDK API headers (ARAInterface.h, ARAVST3.h, ARACLAP.h) and the SDK's API
+  documentation. No ARA SDK file is included.
+  Licence of the ARA SDK API headers: Apache-2.0
+  Copyright (c) 2012-2025, Celemony Software GmbH, All Rights Reserved.
+  Developed in cooperation with PreSonus Software Ltd.
+  Source: https://github.com/Celemony/ARA_API
+
+ALSA libasound (Linux only)
+  Used for: audio devices and the MIDI sequencer on Linux (hyperion-audio-io, hyperion-midi-io)
+  The operating system's own library, linked dynamically through the alsa crate
+  (Apache-2.0 OR MIT) and alsa-sys (MIT). It is not shipped with Hyperion Engine and not
+  modified. libasound is licensed under LGPL-2.1-or-later.
+  Source: https://github.com/alsa-project/alsa-lib
+
+LV2 and lilv (Linux only; optional feature lv2-lilv)
+  Used for: finding and running LV2 plug-ins (hyperion-plugin-host). The system's own lilv library
+  is linked dynamically; it is not shipped with Hyperion Engine.
+  Licence: ISC
+  LV2: Copyright 2006-2012 Steve Harris, David Robillard.
+       Copyright 2000-2002 Richard W.E. Furse, Paul Barton-Davis, Stefan Westerfeld.
+  lilv: Copyright 2011-2026 David Robillard
+  Source: https://lv2plug.in and https://github.com/lv2/lilv
+
+Freeverb
+  The comb and all-pass tunings in hyperion-dsp/src/reverb.rs are those of Freeverb by Jezar at
+  Dreampoint, which its author placed in the public domain.
+
+Amateur Vocal Percussion Dataset
+  The numbers in crates/hyperion-audio-file/src/hum/beatbox/classify/weights.rs were fitted on this
+  dataset. No recording of it is included, and the recordings themselves were not changed.
+  "Amateur Vocal Percussion Dataset" by Alejandro Delgado, Zenodo, 2021
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://zenodo.org/records/5036529
+
+Test recording
+  crates/hyperion-engine/tests/data/takes-live/twinkle_sung_cc0_30s.ogg is the first 30 seconds of
+  "Twinkle Twinkle Little Star - sung with full lyrics" by Dcoetzee, re-encoded.
+  Licence: CC0 1.0 Universal. Source:
+  https://commons.wikimedia.org/wiki/File:Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg
+
+==============================================================================================
+2. Interfaces and external programs that are not part of Hyperion Engine
+==============================================================================================
+
+FFmpeg and LAME
+  hyperion-audio-file can start the ffmpeg or lame programs, if the user has installed them, as
+  separate processes. They are never linked into Hyperion Engine and are not distributed with
+  it. With the optional feature lame, a libmp3lame library installed by the user is loaded at
+  run time; it is never linked statically.
+
+Operating system interfaces
+  Core Audio, Core MIDI, AudioToolbox, Audio Units and AppKit on macOS, and WASAPI, Media
+  Foundation and WinMM on Windows, are parts of the operating system. No Apple or Microsoft SDK
+  file is included.
+
+Plug-in and driver SDKs
+  Software development kits that Hyperion Engine can work with (plug-in format SDKs, driver
+  SDKs) are not part of Hyperion Engine. If you use them, you accept their terms yourself.
+
+==============================================================================================
+3. Rust crates
+==============================================================================================
+
+Hyperion Engine depends on Rust crates from crates.io, each under its own licence (for example
+MIT, Apache-2.0, BSD, ISC, Zlib, MPL-2.0). The exact versions are listed in Cargo.lock. Allowed
+licences are enforced with cargo-deny (deny.toml).
+
+==============================================================================================
+4. Trademarks
+==============================================================================================
+
+VST is a registered trademark of Steinberg Media Technologies GmbH.
+CLAP (CLever Audio Plug-in API) is developed by the free-audio project.
+Windows is a trademark of the Microsoft group of companies.
+Mac, macOS, Core Audio and Audio Units are trademarks of Apple Inc.
+Product names of plug-ins and control surfaces in the code and the tests only say what the engine
+works with; their owners do not endorse Hyperion Engine.
+All other trademarks belong to their respective owners.

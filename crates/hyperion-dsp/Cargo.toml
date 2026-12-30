@@ -1,0 +1,31 @@
+[package]
+name = "hyperion-dsp"
+description = "SIMD DSP primitives: filters, FFT, convolution, oversampling, dynamics, metering, analysis."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+hyperion-core.workspace = true
+# Runtime-dispatched SIMD (AVX2 / AVX-512 / SSE / NEON) with a safe API. Apache-2.0 OR MIT.
+fearless_simd = "1.2.0"
+# Real-input FFT on top of rustfft (SIMD inside, any size). MIT.
+realfft = "3.5.1"
+# Optional HQ stretch engine: Signalsmith Stretch (MIT) through `signalsmith-stretch`. The crate
+# compiles the upstream header-only C++ library with `cc` and generates bindings with `bindgen`,
+# so building it needs a C++ compiler AND libclang (set LIBCLANG_PATH). Off by default.
+signalsmith-stretch = { version = "0.1.3", optional = true }
+
+[features]
+default = []
+# Signalsmith Stretch high-quality time-stretch / pitch-shift (`hyperion_dsp::hq`).
+stretch-hq = ["dep:signalsmith-stretch"]
+
+[dev-dependencies]
+hyperion-testkit.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+[package]
+name = "hyperion-midi-io"
+description = "MIDI device backends: Windows MIDI Services, WinMM, CoreMIDI, ALSA sequencer, virtual ports."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+hyperion-core.workspace = true
+hyperion-rt.workspace = true
+hyperion-midi.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# WinMM and the Windows MIDI Services projection (src/wms/bindings.rs). MIT OR Apache-2.0.
+windows = { version = "0.62", default-features = false, features = ["Win32_Foundation", "Win32_Media", "Win32_Media_Audio", "Win32_System_LibraryLoader", "Foundation", "Foundation_Collections", "Devices_Enumeration", "Data_Json"] }
+# The WinRT runtime support the generated projection uses. MIT OR Apache-2.0.
+windows-core = "0.62"
+# Generic WinRT collections (IVectorView, ...) of the projection. MIT OR Apache-2.0.
+windows-collections = "0.3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# CoreMIDI bindings (src/coremidi) (objc2 family). Zlib OR Apache-2.0 OR MIT.
+objc2-core-midi = { version = "0.3.2", default-features = false, features = ["std", "MIDIServices", "block2", "objc2", "objc2-core-foundation"] }
+# CFString for client, port and property names; CFRunLoop for the notify thread. Zlib OR
+# Apache-2.0 OR MIT.
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFString", "CFRunLoop", "CFDate"] }
+# Receive and notify blocks handed to CoreMIDI. MIT.
+block2 = { version = "0.6.2", default-features = false, features = ["std"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# ALSA sequencer (src/alsa_seq). Links the system libasound dynamically; never static or
+# vendored (libasound is LGPL). MIT OR Apache-2.0.
+alsa = "0.12"
+
+[dev-dependencies]
+hyperion-testkit.workspace = true
+
+[lints]
+workspace = true

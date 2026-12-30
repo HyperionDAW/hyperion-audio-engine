@@ -1,0 +1,55 @@
+[package]
+name = "hyperion-audio-io"
+description = "Audio device backends: WASAPI, CoreAudio, ALSA and a null device; experimental PipeWire and JACK skeletons."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+hyperion-core.workspace = true
+hyperion-rt.workspace = true
+# Real-input FFT for the latency probe's cross-correlation. MIT.
+realfft = "3.5.1"
+
+[target.'cfg(windows)'.dependencies]
+# MIT OR Apache-2.0. Only the API families the backends call.
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Media",
+    "Win32_Media_Audio",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+# MIT OR Apache-2.0. Needed by `#[implement]` (COM callback objects) expanding to `::windows_core`.
+windows-core = "0.62.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Zlib OR Apache-2.0 OR MIT. Pure Rust HAL declarations (no C compiler); only the HAL
+# (`AudioHardware`) and the base types it uses (`AudioBufferList`, `AudioTimeStamp`, formats).
+objc2-core-audio = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "AudioHardware",
+    "objc2-core-audio-types",
+] }
+objc2-core-audio-types = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "CoreAudioBaseTypes",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Apache-2.0 OR MIT (alsa-sys: MIT). Links the system libasound (LGPL-2.1) dynamically through
+# pkg-config; never static or vendored.
+alsa = "0.12.1"
+
+[dev-dependencies]
+hyperion-testkit.workspace = true
+
+[lints]
+workspace = true

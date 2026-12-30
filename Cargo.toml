@@ -1,0 +1,84 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/hyperion-core",
+    "crates/hyperion-rt",
+    "crates/hyperion-dsp",
+    "crates/hyperion-graph",
+    "crates/hyperion-engine",
+    "crates/hyperion-audio-io",
+    "crates/hyperion-audio-file",
+    "crates/hyperion-midi",
+    "crates/hyperion-midi-io",
+    "crates/hyperion-plugin-host",
+    "crates/hyperion-plugin-scanner",
+    "crates/hyperion-compat",
+    "crates/hyperion-plugin-sdk",
+    "crates/hyperion-testkit",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.97"
+authors = ["Feo Matif"]
+license-file = "LICENSE.md"
+publish = false
+
+# The crates of this workspace. Each crate declares its other dependencies itself.
+[workspace.dependencies]
+hyperion-core = { path = "crates/hyperion-core" }
+hyperion-rt = { path = "crates/hyperion-rt" }
+hyperion-audio-io = { path = "crates/hyperion-audio-io" }
+hyperion-midi = { path = "crates/hyperion-midi" }
+hyperion-midi-io = { path = "crates/hyperion-midi-io" }
+hyperion-graph = { path = "crates/hyperion-graph" }
+hyperion-engine = { path = "crates/hyperion-engine" }
+hyperion-plugin-host = { path = "crates/hyperion-plugin-host" }
+hyperion-plugin-sdk = { path = "crates/hyperion-plugin-sdk" }
+hyperion-audio-file = { path = "crates/hyperion-audio-file" }
+hyperion-dsp = { path = "crates/hyperion-dsp" }
+hyperion-testkit = { path = "crates/hyperion-testkit" }
+hyperion-compat = { path = "crates/hyperion-compat" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.rustdoc]
+# Links to private items help inside the code; the public pages show them as plain text.
+private_intra_doc_links = "allow"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "deny"
+unwrap_used = "warn"
+expect_used = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+float_cmp = "warn"
+cast_possible_truncation = "warn"
+large_stack_arrays = "warn"
+
+# DSP code is unusably slow at opt-level 0; dependencies are optimized once and cached.
+[profile.dev]
+opt-level = 1
+debug = "limited"
+
+[profile.dev.package."*"]
+opt-level = 2
+[profile.release]
+opt-level = 3
+lto = "thin"
+debug = "line-tables-only"
+
+# Shipping builds: maximum optimisation, symbols kept for crash symbolication.
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+debug = "limited"

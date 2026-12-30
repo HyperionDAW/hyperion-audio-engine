@@ -1,0 +1,27 @@
+[package]
+name = "hyperion-graph"
+description = "Real-time processing graph: compilation, PDC, buffer reuse, parallel scheduling, lock-free swap."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[features]
+# Model-checks the parallel scheduler (ready queue, dependency counters, callback handoff) with
+# loom. Only for `cargo test -p hyperion-graph --features loom --lib loom_model`; with it enabled
+# the scheduler's atomics are loom types that only work inside `loom::model`.
+loom = ["dep:loom"]
+
+[dependencies]
+hyperion-core.workspace = true
+hyperion-rt.workspace = true
+loom = { version = "0.7", optional = true } # MIT (feature `loom` only)
+
+[dev-dependencies]
+hyperion-testkit.workspace = true
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

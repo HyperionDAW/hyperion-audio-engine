@@ -1,0 +1,34 @@
+he_aac_tone.m4a
+  Our own synthetic test signal, no third-party audio: 3 s, 44.1 kHz stereo, a 1 kHz sine on the
+  left and a 440 Hz sine on the right, both at half scale (-6 dBFS).
+  Encoded to HE-AAC (AAC-LC core at 22.05 kHz + SBR) with Apple's encoder on macOS:
+    afconvert -f m4af -d aach -b 64000 tone.wav he_aac_tone.m4a
+  The encoder writes the iTunSMPB delay/padding atom that tests/he_aac.rs and src/mp4_smpb.rs read.
+  Licence: same as this crate (generated test data).
+  Use: tests/he_aac.rs, src/mp4_smpb.rs and src/ffmpeg_dec tests (HE-AAC opens at its output rate,
+  gapless trim).
+  Added 2026-12-08.
+
+tones-2s.wma, tones-500ms.wma, tones-2s.m4a
+  Our own synthetic test signal, no third-party audio: 44.1 kHz stereo, a 1 kHz sine on the left
+  and a 440 Hz sine on the right, both at half scale. 2 s and 0.5 s.
+  Encoded from a WAV with FFmpeg: -c:a wmav2 (or aac) -b:a 128k.
+  Licence: same as this crate (generated test data).
+  Use: src/ffmpeg_dec tests. A small FFmpeg build may write neither format.
+  Added 2026-12-24.
+
+lc_sweep_stereo_44100.m4a, lc_sweep_stereo_44100.aac, lc_sweep_mono_48000.m4a
+  Our own synthetic test signals, no third-party audio: sine sweeps computed from the formula in
+  src/aac/tests.rs, one per channel.
+  Encoded to AAC-LC with FFmpeg's own `aac` encoder, noise substitution off (-aac_pns 0) and
+  -bitexact. The .aac file holds the same kind of audio as a raw ADTS stream.
+  Licence: same as this crate (generated test data).
+  Use: src/aac/tests.rs (start, length, seek and level of the system's AAC decoder).
+  Added 2026-12-24.
+
+lc_mf_start_stereo_48000.m4a, lc_mf_start_mono_44100.m4a
+  The same sweeps, 0.6 s, no third-party audio. Encoded to AAC-LC with the encoder of Windows
+  (Media Foundation, FFmpeg's `aac_mf`), whose first packet has the other window shape.
+  Licence: same as this crate (generated test data).
+  Use: src/aac/tests.rs (the first packet sounds the same with every decoder).
+  Added 2026-12-24.

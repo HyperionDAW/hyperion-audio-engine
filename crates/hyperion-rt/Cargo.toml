@@ -1,0 +1,43 @@
+[package]
+name = "hyperion-rt"
+description = "Real-time infrastructure: lock-free queues, deferred deallocation, allocation guard, denormals, RT threads, host clock."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[features]
+# Model-checks the lock-free algorithms with loom. Only for `cargo test -p hyperion-rt
+# --features loom --lib loom`; with it enabled the crate's atomics are loom types that only work
+# inside `loom::model`.
+loom = ["dep:loom"]
+
+[dependencies]
+rtrb = "0.4.1"
+loom = { version = "0.7", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Wdk_System_Threading",
+    "Win32_Foundation",
+    "Win32_System_Performance",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# rtkit D-Bus client (promotion time only, never on the audio thread). Blocking API on the
+# async-io executor; no tokio.
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5.19", default-features = false, features = ["async-io", "blocking-api"] }
+
+[[bench]]
+name = "rt_bench"
+harness = false
+
+[lints]
+workspace = true

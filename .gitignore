@@ -1,0 +1,9 @@
+# Build output
+target/
+
+# Local files
+*.log
+*.pdb
+*.tmp
+*.orig
+.DS_Store

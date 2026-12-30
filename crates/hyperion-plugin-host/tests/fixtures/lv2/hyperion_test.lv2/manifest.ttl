@@ -1,0 +1,20 @@
+# LV2 scan fixture of the plug-in host tests (tests/it/lv2_scan.rs). Data only: the binary it
+# names does not exist, because a scan reads Turtle and never loads plug-in code.
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ui:   <http://lv2plug.in/ns/extensions/ui#> .
+
+<https://hyperion.invalid/test/lv2/gain>
+    a lv2:Plugin ;
+    lv2:binary <hyperion_test_lv2.so> ;
+    rdfs:seeAlso <plugins.ttl> .
+
+<https://hyperion.invalid/test/lv2/synth>
+    a lv2:Plugin ;
+    lv2:binary <hyperion_test_lv2.so> ;
+    rdfs:seeAlso <plugins.ttl> .
+
+<https://hyperion.invalid/test/lv2/gain#ui>
+    a ui:X11UI ;
+    ui:binary <hyperion_test_lv2_ui.so> ;
+    rdfs:seeAlso <plugins.ttl> .

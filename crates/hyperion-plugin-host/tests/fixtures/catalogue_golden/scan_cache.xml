@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<HYPERION_SCAN_CACHE version="1">
+  <FILE path="C:\Program Files\Common Files\VST3\FabFilter\FabFilter Pro-C 3.vst3"
+        format="VST3" size="123456" modified="1768268456000" probed="1"
+        loadMs="250">
+    <PLUGIN name="Pro-C 3" format="VST3" category="Fx|Dynamics" manufacturer="FabFilter"
+            version="3.0.0.0" file="C:\Program Files\Common Files\VST3\FabFilter\FabFilter Pro-C 3.vst3"
+            uniqueId="b37b25e6" isInstrument="0" fileTime="19bb5036040" infoUpdateTime="19f97e67b88"
+            numInputs="4" numOutputs="2" isShell="0" hasARAExtension="0"
+            uid="1712f256"/>
+  </FILE>
+  <FILE path="C:\CLAP\Waves.clap" format="CLAP" size="123456" modified="1768268456000"
+        probed="1" sandbox="1">
+    <PLUGIN name="Clavinet Stereo" descriptiveName="Clavinet Stereo (Waves)"
+            format="CLAP" category="Instrument|Waves" manufacturer="Waves"
+            version="16.7.33.189" file="com.waves.clavinet" uniqueId="55547257"
+            isInstrument="1" fileTime="19c2e3623b2" infoUpdateTime="19f97dd8b28"
+            numInputs="0" numOutputs="2" isShell="1" hasARAExtension="1"
+            uid="753611b7"/>
+  </FILE>
+  <FILE path="C:\VST3\Broken.vst3" format="VST3" size="123456" modified="1768268456000"
+        probed="0" long="1" failure="timed out" slow="1"/>
+</HYPERION_SCAN_CACHE>

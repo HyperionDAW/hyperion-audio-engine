@@ -1,0 +1,7 @@
+twinkle_sung_cc0_30s.ogg
+  The first 30 seconds of "Twinkle Twinkle Little Star - sung with full lyrics" by Dcoetzee,
+  re-encoded (Ogg Vorbis, mono, 96 kHz, ffmpeg libvorbis q6).
+  Licence: CC0 1.0 Universal (public domain dedication).
+  Source: https://commons.wikimedia.org/wiki/File:Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg
+  Use: real a cappella vocal for tests/rt/takes_real_vocal.rs (Smart Comp accuracy, retro audio record).
+  Added 2026-12-08 (CC0 test media, at most 2 MB).

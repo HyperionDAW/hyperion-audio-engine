@@ -1,0 +1,29 @@
+[package]
+name = "hyperion-engine"
+description = "Engine: transport, tempo map, clip/pattern playback, automation, recording, render, engine<->UI protocol."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+hyperion-core.workspace = true
+hyperion-rt.workspace = true
+hyperion-graph.workspace = true
+hyperion-midi.workspace = true
+hyperion-audio-file.workspace = true
+hyperion-audio-io.workspace = true
+hyperion-dsp.workspace = true
+
+[features]
+# Compiles the development capture of the device output (`output_capture`, switched on at run
+# time by HYP_CAPTURE_OUTPUT) into builds without debug assertions. Not for shipped builds.
+output-capture = []
+
+[dev-dependencies]
+hyperion-testkit.workspace = true
+
+[lints]
+workspace = true

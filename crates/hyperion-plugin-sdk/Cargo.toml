@@ -1,0 +1,52 @@
+[package]
+name = "hyperion-plugin-sdk"
+description = "Hyperion plug-in SDK: write audio effects and instruments in Rust and export them as VST3."
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors = ["Onur Muhammet Karadereli (Feo Matif)"]
+license = "LicenseRef-Hyperion-Engine-Licence-1.0"
+publish.workspace = true
+
+# Published with the engine: no dependency on crates that are not.
+[dependencies]
+# VST3 COM bindings generated from the MIT-licensed SDK 3.8 headers (crate: MIT OR Apache-2.0).
+vst3 = "0.3.0"
+
+[dev-dependencies]
+hyperion-core.workspace = true
+hyperion-plugin-host.workspace = true
+# The bundle tool loads a built module to write its `moduleinfo.json` (ISC; already in the lock).
+libloading = "0.9"
+
+[target.'cfg(windows)'.dev-dependencies]
+# The window example draws with plain Windows calls (MIT OR Apache-2.0).
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_Xps",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints]
+workspace = true
+
+# Example plug-ins: built as VST3 modules (`cargo build -p hyperion-plugin-sdk --examples`).
+[[example]]
+name = "hyperion_sdk_effects"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "hyperion_sdk_synth"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "hyperion_sdk_window"
+crate-type = ["cdylib"]
+
+# Writes a VST3 bundle with `moduleinfo.json` for a built module.
+[[example]]
+name = "hyperion_sdk_bundle"

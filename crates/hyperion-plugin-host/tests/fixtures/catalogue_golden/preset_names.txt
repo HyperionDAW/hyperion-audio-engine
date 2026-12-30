@@ -1,0 +1,9 @@
+key Pro-C 3-29a8c51732cce3a0
+folder Pro-C 3
+default _Defaults/Pro-C 3-29a8c51732cce3a0.hyperionpluginpreset
+programs _Programs/Pro-C 3-29a8c51732cce3a0.json
+key Clavinet Stereo-93b7c003dbc0b53d
+folder Clavinet Stereo
+default _Defaults/Clavinet Stereo-93b7c003dbc0b53d.hyperionpluginpreset
+programs _Programs/Clavinet Stereo-93b7c003dbc0b53d.json
+recent _Recent.json

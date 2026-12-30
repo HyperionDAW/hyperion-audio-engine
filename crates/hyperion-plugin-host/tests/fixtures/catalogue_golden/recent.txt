@@ -1,0 +1,8 @@
+{
+  "Pro-C 3-29a8c51732cce3a0": [
+    "<root>/Pro-C 3/Warm.hyperpreset"
+  ],
+  "Clavinet Stereo-93b7c003dbc0b53d": [
+    "<root>/Clavinet Stereo/Warm.hyperpreset"
+  ]
+}

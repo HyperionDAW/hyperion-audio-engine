@@ -1,0 +1,4 @@
+["Port", "Port", "Port"] -> ["Port", "Port-2", "Port-3"]
+["A", "B", "A", "a", "B", "A", "A-2", "A-2"] -> ["A", "B", "A-2", "a", "B-2", "A-3", "A-2", "A-2-2"]
+["", "", " x", "x", "x "] -> ["", "-2", " x", "x", "x "]
+["USB MIDI ç", "USB MIDI ç", "Loop", "USB MIDI ç"] -> ["USB MIDI ç", "USB MIDI ç-2", "Loop", "USB MIDI ç-3"]

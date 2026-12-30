@@ -1,0 +1,220 @@
+[package]
+name = "hyperion-plugin-host"
+description = "Plugin hosting: VST3, CLAP, LV2, AU; scanning; editors; older plug-in state compatibility."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+hyperion-core.workspace = true
+# Offline spectra for the sound measurement (needs only hyperion-core).
+hyperion-dsp.workspace = true
+hyperion-rt.workspace = true
+# 1.x-compatible base64, binary XML, XML text layout and string hashes.
+hyperion-compat.workspace = true
+# VST3 COM bindings generated from the MIT-licensed SDK 3.8 headers (crate: MIT OR Apache-2.0).
+vst3 = "0.3.0"
+# Dynamic library loading (ISC).
+libloading = "0.9"
+# `moduleinfo.json` reading for the scanner's shell-bundle heuristic (MIT OR Apache-2.0).
+serde_json = { version = "1", default-features = false, features = ["std"] }
+# SHA-256 of generator sound states and the verification cache key (MIT OR Apache-2.0;
+# already in the lock).
+sha2 = "0.10"
+# CLAP hosting: entry loading, instances and host callbacks (MIT OR Apache-2.0; pins libloading
+# 0.8, ISC), the host side of the extensions the adapter uses, and the raw CLAP ABI types for the
+# real-time process path (MIT OR Apache-2.0).
+clack-host = "0.2.0"
+clack-extensions = { version = "0.2.0", features = [
+    "clack-host",
+    "audio-ports",
+    "gui",
+    "latency",
+    "log",
+    "note-ports",
+    "params",
+    "posix-fd",
+    "preset-discovery",
+    "render",
+    "state",
+    "tail",
+    "thread-check",
+    "timer",
+] }
+clap-sys = "0.5.0"
+
+# Crash shield: our own native stubs, built with `cc` (see `[build-dependencies]`): an MSVC
+# `__try` handler on Windows (`native/shield_windows.c`), a signal handler on Linux and macOS
+# (`native/shield_posix.c`).
+[target.'cfg(windows)'.dependencies]
+# The editor warm-up's off-screen window; out-of-process hosting: file mappings,
+# events, job objects, std handles, message-pumping waits for cross-process editor windows
+# (MIT OR Apache-2.0; already in the workspace through hyperion-rt).
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Console",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_Storage_FileSystem",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# Builds the crash shield stubs (MIT OR Apache-2.0).
+[build-dependencies]
+cc = "1.2"
+
+[features]
+# Out-of-process plugin hosting (Windows only).
+sandbox = []
+# Stage times of sandboxed blocks for transport measurements (`sandbox::timing`); off by
+# default and never in the application's feature set.
+sandbox-timing = ["sandbox"]
+# Experimental transports (`sandbox::m2`, adaptive spin and pre-wake chosen by environment
+# variables); bench only, off by default and never in the application's feature set.
+sandbox-m2 = ["sandbox-timing"]
+# LV2 scanning through the system's lilv (ISC) on Linux: links `liblilv-0`, so it is opt-in.
+lv2-lilv = []
+
+[dev-dependencies]
+hyperion-testkit.workspace = true
+# End-to-end tests: fixture plugins as inserts of an engine session (`tests/engine_e2e.rs`).
+hyperion-engine.workspace = true
+# The engine's native per-note tuning path in front of the fixtures (`tests/it/native_tuning.rs`).
+hyperion-midi.workspace = true
+# Device stream times for the live-engine deadline test (`tests/engine_deadline.rs`).
+hyperion-audio-io.workspace = true
+# Golden image file of the editor window capture test (`tests/clap_window.rs`; MIT OR Apache-2.0).
+png = "0.18"
+
+# Win32 calls of the child-window fixture and its embedding test (MIT OR Apache-2.0; already in
+# the workspace through hyperion-rt).
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_Xps",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints]
+workspace = true
+
+# Test plugins (fixtures). Built by `cargo test -p hyperion-plugin-host`; the integration tests load
+# them from `target/<profile>/examples/`. They never depend on third-party plugins.
+[[example]]
+name = "hyperion_test_vst3"
+path = "examples/hyperion_test_vst3.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "hyperion_test_vst3_v1"
+path = "examples/hyperion_test_vst3_v1.rs"
+crate-type = ["cdylib"]
+
+# VST3 gain fixture whose component state changes only through processed parameter changes.
+[[example]]
+name = "hyperion_test_vst3_split"
+path = "examples/hyperion_test_vst3_split.rs"
+crate-type = ["cdylib"]
+
+# VST3 fixture that offers ARA 2 (an ARA main factory class next to the gain class).
+[[example]]
+name = "hyperion_test_vst3_ara"
+path = "examples/hyperion_test_vst3_ara.rs"
+crate-type = ["cdylib"]
+
+# CLAP fixture module (several plugins in one `.clap`), written against the raw C ABI.
+[[example]]
+name = "hyperion_test_clap"
+path = "examples/hyperion_test_clap.rs"
+crate-type = ["cdylib"]
+
+# CLAP fixture with a real Win32 child-window editor (editor embedding tests).
+[[example]]
+name = "hyperion_test_clap_window"
+path = "examples/hyperion_test_clap_window.rs"
+crate-type = ["cdylib"]
+
+# CLAP instrument whose presets sound, stay silent, hang, crash or open a window (generator
+# sound measurement tests).
+[[example]]
+name = "hyperion_test_clap_presets"
+path = "examples/hyperion_test_clap_presets.rs"
+crate-type = ["cdylib"]
+
+# Scan worker for the isolated-scanner tests (same entry point as `hyperion-plugin-scanner`).
+[[example]]
+name = "scan_worker"
+path = "examples/scan_worker.rs"
+
+# Developer tool: isolated scan and offline load test of the installed VST3/CLAP plugins. Runs
+# third-party code, so it is never part of the test suite.
+[[example]]
+name = "scan_installed"
+path = "examples/scan_installed.rs"
+
+# Developer tool: times a full scan of the installed plug-ins the application's way (ScanJob,
+# cache, slow retry, sandbox rescan). Runs third-party code, so it is never part of the test
+# suite.
+[[example]]
+name = "scan_full"
+path = "examples/scan_full.rs"
+
+# Developer tool: compatibility sweep of the installed plug-ins (one child process per plug-in:
+# instantiate, prepare, process, editor, state, release). Runs third-party code, so it is
+# never part of the test suite.
+[[example]]
+name = "plugin_sweep"
+path = "examples/plugin_sweep.rs"
+required-features = ["sandbox"]
+
+# Developer tool: where a scan of installed plug-ins spends its time (worker processes only).
+[[example]]
+name = "scan_probe"
+path = "examples/scan_probe.rs"
+
+# Sandbox process of the out-of-process hosting.
+[[example]]
+name = "sandbox_worker"
+path = "examples/sandbox_worker.rs"
+required-features = ["sandbox"]
+
+# Measurements of the out-of-process hosting; developer tool.
+[[example]]
+name = "sandbox_bench"
+path = "examples/sandbox_bench.rs"
+required-features = ["sandbox"]
+
+# Where loading one plug-in into the sandbox spends its time; developer tool, runs third-party
+# code.
+[[example]]
+name = "sandbox_load_probe"
+path = "examples/sandbox_load_probe.rs"
+required-features = ["sandbox"]
+
+# Times one VST3 module's load under a chosen COM / DPI / working-directory setup; developer
+# tool, runs third-party code.
+[[example]]
+name = "module_init_probe"
+path = "examples/module_init_probe.rs"
+
+# Times a plug-in's editor opens in process and sandboxed, with minidumps of slow opens;
+# developer tool, runs third-party code.
+[[example]]
+name = "editor_open_probe"
+path = "examples/editor_open_probe.rs"
+required-features = ["sandbox"]
