@@ -23,7 +23,7 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-hyperion-plugin-sdk = { git = "https://github.com/hyperiondaw/hyperion-engine-rs" }
+hyperion-plugin-sdk = { git = "https://github.com/hyperiondaw/hyperion-audio-engine" }
 ```
 
 `cdylib` is the plug-in file. `rlib` lets your tests and the bundle step below use the same code.

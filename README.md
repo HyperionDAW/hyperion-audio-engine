@@ -11,7 +11,7 @@ Lock-free audio graph · WASAPI, CoreAudio and ALSA · MIDI 1.0 and 2.0 · audio
 </p>
 
 <p align="center">
-<a href="https://github.com/HyperionDAW/hyperion-engine-rs/actions/workflows/ci.yml"><img src="https://github.com/HyperionDAW/hyperion-engine-rs/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+<a href="https://github.com/HyperionDAW/hyperion-audio-engine/actions/workflows/ci.yml"><img src="https://github.com/HyperionDAW/hyperion-audio-engine/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 <a href="LICENSE.md"><img src="https://img.shields.io/badge/licence-source--available-8b5cf6" alt="Licence: Hyperion Engine Licence 1.0, source-available"></a>
 <a href="rust-toolchain.toml"><img src="https://img.shields.io/badge/Rust-1.97%2B-e8743b" alt="Rust 1.97 or newer"></a>
 <a href="#platform-support"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-22b8cf" alt="Platforms: Windows, macOS and Linux"></a>
@@ -379,10 +379,10 @@ build stable.
 
 ```toml
 [dependencies]
-hyperion-core     = { git = "https://github.com/HyperionDAW/hyperion-engine-rs", tag = "v2.0.0" }
-hyperion-rt       = { git = "https://github.com/HyperionDAW/hyperion-engine-rs", tag = "v2.0.0" }
-hyperion-graph    = { git = "https://github.com/HyperionDAW/hyperion-engine-rs", tag = "v2.0.0" }
-hyperion-audio-io = { git = "https://github.com/HyperionDAW/hyperion-engine-rs", tag = "v2.0.0" }
+hyperion-core     = { git = "https://github.com/HyperionDAW/hyperion-audio-engine", tag = "v2.0.0" }
+hyperion-rt       = { git = "https://github.com/HyperionDAW/hyperion-audio-engine", tag = "v2.0.0" }
+hyperion-graph    = { git = "https://github.com/HyperionDAW/hyperion-audio-engine", tag = "v2.0.0" }
+hyperion-audio-io = { git = "https://github.com/HyperionDAW/hyperion-audio-engine", tag = "v2.0.0" }
 ```
 
 ### Make a sound
@@ -571,8 +571,8 @@ and experimental on macOS and Linux.
 ### Run the examples
 
 ```sh
-git clone https://github.com/HyperionDAW/hyperion-engine-rs
-cd hyperion-engine-rs
+git clone https://github.com/HyperionDAW/hyperion-audio-engine
+cd hyperion-audio-engine
 cargo run -p hyperion-audio-io --example null_play      # null device, prints timing statistics
 cargo run -p hyperion-audio-io --example wasapi_list    # Windows: list audio devices
 cargo run -p hyperion-midi-io  --example list_ports     # list MIDI ports
