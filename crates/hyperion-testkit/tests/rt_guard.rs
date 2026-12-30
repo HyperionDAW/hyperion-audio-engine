@@ -85,6 +85,8 @@ fn marked_lock_is_caught() {
 #[test]
 fn blocking_calls_are_reported_per_thread() {
     let m = CheckedMutex::new(0u32);
+    // The first lock of a mutex allocates on some systems (macOS).
+    drop(m.lock());
     let ((), v) = check_rt(|| {
         hyperion_rt::no_alloc::note_blocking_call();
         drop(m.try_lock());

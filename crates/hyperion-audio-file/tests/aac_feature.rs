@@ -67,6 +67,7 @@ fn open_decodes_or_refuses_an_aac_file() {
         let AudioFileError::UnsupportedFormat(why) = e else {
             panic!("{e}")
         };
-        assert!(why.contains("AAC"), "{why}");
+        // Without a system codec the last try is FFmpeg, which may not be installed.
+        assert!(why.contains("AAC") || why.contains("FFmpeg"), "{why}");
     }
 }

@@ -77,6 +77,14 @@ fn run_is_allocation_free_on_every_participant() {
                 joined += report.joined;
                 assert_eq!(work.done.load(Ordering::Relaxed), 64);
             }
+            // On a machine with few free cores the short runs above may all end before a helper
+            // gets a core: give it more runs, for a limited time.
+            let start = std::time::Instant::now();
+            while joined == 0 && start.elapsed() < Duration::from_secs(30) {
+                work.reset();
+                joined += pool.run(&job, 3).joined;
+                assert_eq!(work.done.load(Ordering::Relaxed), 64);
+            }
         }
         let caller = no_alloc::thread_violations().since(&before);
         assert!(caller.is_clean(), "caller allocated: {caller:?}");

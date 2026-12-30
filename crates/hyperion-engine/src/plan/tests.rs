@@ -2596,7 +2596,8 @@ fn a_hosted_lane_instrument_plays_inside_the_pattern_player() {
         "the instrument is silent"
     );
     for (a, b) in full.iter().zip(&half) {
-        assert!((a * 0.5 - b).abs() < 1e-5, "{a} {b}");
+        // The mix is not exactly linear; the last digits also depend on the processor.
+        assert!((a * 0.5 - b).abs() < 2e-5, "{a} {b}");
     }
 
     // The hosted lane's MIDI does not reach the track's inserts any more.

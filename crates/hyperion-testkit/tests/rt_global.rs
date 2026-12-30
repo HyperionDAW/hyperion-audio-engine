@@ -31,11 +31,14 @@ fn rt_threads_are_watched_process_wide() {
     watch.assert_clean();
 
     // An allocation and a marked lock on another RT thread.
+    // The first lock of a mutex allocates on some systems (macOS), so it happens outside.
+    let m = std::sync::Arc::new(CheckedMutex::new(()));
+    drop(m.lock());
+    let rt_m = std::sync::Arc::clone(&m);
     let watch = GlobalRtWatch::start();
-    on_rt_thread(|| {
+    on_rt_thread(move || {
         black_box(Box::new(7u64));
-        let m = CheckedMutex::new(());
-        drop(m.lock());
+        drop(rt_m.lock());
     });
     let v = watch.since();
     assert_eq!(v.alloc.allocs, 1, "{v}");

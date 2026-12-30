@@ -277,6 +277,8 @@ mod tests {
             app.join("ffmpeg"),
             app.clone(),
         ] {
+            // Without the .exe suffix the program and the folder above it share one name.
+            let _ = std::fs::remove_dir_all(beside.join(exe("ffmpeg")));
             put(&beside);
             for development in [false, true] {
                 assert_eq!(
