@@ -39,6 +39,11 @@ Lock-free audio graph · WASAPI, CoreAudio and ALSA · MIDI 1.0 and 2.0 · audio
 > free up to US$10,000 annual revenue; above that a low-cost commercial licence is needed.
 > See [Licence and pricing](#licence-and-pricing).
 
+<p align="center">
+<a href="https://hyperiondaw.com/engine#film"><img src="assets/media/film.webp" alt="Scene from the Hyperion Engine film: sound flows through a 3D audio graph" width="100%"></a><br>
+<a href="https://hyperiondaw.com/engine#film"><b>▶ Watch the film</b></a> (58 seconds, with sound; the music was made with the engine itself)
+</p>
+
 ## What is Hyperion Engine?
 
 Hyperion Engine is the real-time audio engine developed for [HyperION DAW](https://hyperiondaw.com),
