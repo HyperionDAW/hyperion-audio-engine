@@ -52,6 +52,9 @@ use crate::{
     ShareMode, StreamConfig, StreamEvent, StreamEventHandler, StreamInfo,
 };
 
+/// How long a stopped stream may keep the reason to itself before the watchdog reopens it.
+const STOP_REASON_MS: f64 = 100.0;
+
 /// Adaptive exclusive-mode fallback: this many [`StreamEvent::ClockStalled`]
 /// within [`STALL_WINDOW_MS`] reopen the device with a larger buffer.
 pub const STALL_TRIGGER: usize = 3;
@@ -259,6 +262,8 @@ struct Current {
     xruns_seen: u64,
     /// Manager-clock times (ms) of recent clock stalls, within [`STALL_WINDOW_MS`].
     stall_times: Vec<f64>,
+    /// Manager-clock time (ms) at which the stream was first seen stopped.
+    stopped_since_ms: Option<f64>,
 }
 
 /// The adaptive buffer fallback in effect. The user's setup is not changed: the
@@ -661,6 +666,9 @@ impl DeviceManager {
             return;
         }
         self.handle_device_list_change();
+        if !driver_error && self.stop_reason_pending(now_ms) {
+            return;
+        }
 
         let device = match &self.current {
             None if self.failed => DeviceState::Stopped,
@@ -697,6 +705,21 @@ impl DeviceManager {
     }
 
     // ---- internals -------------------------------------------------------------------------
+
+    /// A stream stops before its event (new rate, new buffer size, reset) reaches the latch,
+    /// because events arrive on another thread. Reopening in that gap would use the old format
+    /// and lose the event with the old stream, so the watchdog waits [`STOP_REASON_MS`] first.
+    fn stop_reason_pending(&mut self, now_ms: f64) -> bool {
+        let Some(current) = &mut self.current else {
+            return false;
+        };
+        if current.stream.is_running() {
+            current.stopped_since_ms = None;
+            return false;
+        }
+        let since = *current.stopped_since_ms.get_or_insert(now_ms);
+        now_ms - since < STOP_REASON_MS
+    }
 
     fn now_ms(&self) -> f64 {
         self.clock.now().nanos_since(self.origin) as f64 / 1_000_000.0
@@ -1091,6 +1114,7 @@ impl DeviceManager {
             latch,
             xruns_seen: 0,
             stall_times: Vec::new(),
+            stopped_since_ms: None,
         });
         Ok(())
     }
